@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<meta charset="UTF-8">
+<title>Matriz Marcas × Réguas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; padding: 24px; color: #1f2937; }
+  h1 { font-size: 22px; margin-bottom: 4px; color: #1e293b; }
+  .subtitle { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+  .grand-total { background: #1e293b; color: #fff; padding: 16px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .grand-total .gt-label { font-size: 14px; font-weight: 600; }
+  .grand-total .gt-values { display: flex; gap: 28px; }
+  .grand-total .gt-val { text-align: right; }
+  .grand-total .gt-val .v { font-size: 20px; font-weight: 700; }
+  .grand-total .gt-val .l { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .kpi-card { background: #fff; padding: 14px 16px; border-radius: 8px; border-left: 4px solid #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .kpi-card .label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-card .marca { font-size: 13px; font-weight: 600; color: #1e293b; margin-top: 2px; }
+  .kpi-card .value { font-size: 18px; font-weight: 700; color: #1e293b; margin-top: 6px; }
+  .kpi-card .sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px; }
+  th { background: #1e293b; color: #fff; font-size: 12px; font-weight: 600; padding: 10px 12px; text-align: left; text-transform: uppercase; letter-spacing: 0.5px; }
+  th.num { text-align: right; }
+  td { padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e5e7eb; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .marca-header { background: #1e293b; color: #fff; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  .marca-header td { padding: 10px 12px; }
+  .total-row { background: #f1f5f9; font-weight: 700; }
+  .total-row td { border-top: 2px solid #1e293b; }
+  .bar { display: inline-block; height: 6px; background: #2563eb; border-radius: 2px; margin-left: 6px; vertical-align: middle; }
+  .kpi-cell { background: #eff6ff; }
+  .kpi-cell .kpi-label { display: block; font-size: 10px; color: #2563eb; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .kpi-cell .kpi-val { font-weight: 700; font-size: 13px; }
+  .best { background: #ecfdf5; border-left: 4px solid #10b981; }
+</style>
+</head>
+<body>
+
+<h1>Matriz Marcas × Réguas</h1>
+<p class="subtitle">Grupo Azzas 2154 · Iungo Concierge · Réguas ativas (testes e "(not set)" excluídos) · 01/11/2026 a 30/11/2026</p>
+
+<div class="grand-total">
+  <div class="gt-label">TOTAL GERAL — 6 MARCAS · 52 RÉGUAS ATIVAS</div>
+  <div class="gt-values">
+    <div class="gt-val"><div class="v">R$ 5.151.063,13</div><div class="l">Vl. Total Venda</div></div>
+    <div class="gt-val"><div class="v">9.107</div><div class="l">Qtde Total Venda</div></div>
+    <div class="gt-val"><div class="v">2,48%</div><div class="l">CVR Médio Ponderado</div></div>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card best"><div class="label">Maior Faturamento</div><div class="marca">FARM</div><div class="value">R$ 2,41 mi</div><div class="sub">46,8% do total · 16 réguas</div></div>
+  <div class="kpi-card best"><div class="label">Maior CVR</div><div class="marca">FÁBULA</div><div class="value">4,25%</div><div class="sub">média · 4 réguas ativas</div></div>
+  <div class="kpi-card"><div class="label">Melhor Ticket Médio</div><div class="marca">CRIS BARROS</div><div class="value">R$ 2.252,97</div><div class="sub">por pedido</div></div>
+  <div class="kpi-card best"><div class="label">Régua de Maior Receita</div><div class="marca">ANIMALE</div><div class="value">R$ 572.114,42</div><div class="sub">abandonocarrinho1</div></div>
+  <div class="kpi-card"><div class="label">Mais Réguas Ativas</div><div class="marca">FARM</div><div class="value">16</div><div class="sub">réguas com venda</div></div>
+  <div class="kpi-card"><div class="label">Melhor CVR em Régua</div><div class="marca">FÁBULA</div><div class="value">5,99%</div><div class="sub">abandonocarrinho1</div></div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:4%">#</th>
+      <th style="width:32%">Régua</th>
+      <th class="num" style="width:15%">Vl. Total Venda</th>
+      <th class="num" style="width:11%">Qtde Total Venda</th>
+      <th class="num" style="width:11%">CVR</th>
+      <th style="width:27%">KPIs da Marca</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- FARM -->
+    <tr class="marca-header"><td colspan="6">FARM</td></tr>
+    <tr><td>1</td><td>regua_farmrioweb_abandonocarrinho1</td><td class="num">R$ 451.826,96</td><td class="num">1.200</td><td class="num">3,90% <span class="bar" style="width:78px"></span></td><td class="kpi-cell" rowspan="16"><span class="kpi-label">Faturamento</span><span class="kpi-val">R$ 2.408.415,63</span><br><span class="kpi-label" style="margin-top:6px">Qtde Vendas</span><span class="kpi-val">5.802</span><br><span class="kpi-label" style="margin-top:6px">CVR Médio</span><span class="kpi-val">2,35%</span><br><span class="kpi-label" style="margin-top:6px">Réguas Ativas</span><span class="kpi-val">16</span><br><span class="kpi-label" style="margin-top:6px">Ticket Médio</span><span class="kpi-val">R$ 415,13</span></td></tr>
+    <tr><td>2</td><td>regua_farm_abandonocarrinho1</td><td class="num">R$ 421.219,45</td><td class="num">844</td><td class="num">2,97% <span class="bar" style="width:59px"></span></td></tr>
+    <tr><td>3</td><td>regua_farm_reducaodepreco</td><td class="num">R$ 380.416,51</td><td class="num">782</td><td class="num">2,27% <span class="bar" style="width:45px"></span></td></tr>
+    <tr><td>4</td><td>regua_farmrioweb_reducaodepreco</td><td class="num">R$ 311.498,46</td><td class="num">769</td><td class="num">2,25% <span class="bar" style="width:45px"></span></td></tr>
+    <tr><td>5</td><td>regua_farm_abandononavegacao</td><td class="num">R$ 207.213,98</td><td class="num">521</td><td class="num">2,04% <span class="bar" style="width:41px"></span></td></tr>
+    <tr><td>6</td><td>regua_farmrioweb_abandononavegacao</td><td class="num">R$ 176.707,86</td><td class="num">521</td><td class="num">1,50% <span class="bar" style="width:30px"></span></td></tr>
+    <tr><td>7</td><td>regua_farm_abandononavegacao_e</td><td class="num">R$ 166.258,52</td><td class="num">347</td><td class="num">1,38% <span class="bar" style="width:28px"></span></td></tr>
+    <tr><td>8</td><td>regua_farm_reducaodepreco_e</td><td class="num">R$ 113.716,41</td><td class="num">422</td><td class="num">3,40% <span class="bar" style="width:68px"></span></td></tr>
+    <tr><td>9</td><td>regua_farmrioweb_reducaodepreco_r</td><td class="num">R$ 58.702,52</td><td class="num">99</td><td class="num">3,31% <span class="bar" style="width:66px"></span></td></tr>
+    <tr><td>10</td><td>regua_farm_reducaodepreco_f</td><td class="num">R$ 51.147,42</td><td class="num">74</td><td class="num">2,36% <span class="bar" style="width:47px"></span></td></tr>
+    <tr><td>11</td><td>regua_farm_abandonocarrinho1_b</td><td class="num">R$ 17.973,06</td><td class="num">25</td><td class="num">2,88% <span class="bar" style="width:58px"></span></td></tr>
+    <tr><td>12</td><td>regua_farmrioweb_reducaodepreco_e_r</td><td class="num">R$ 17.488,30</td><td class="num">62</td><td class="num">1,37% <span class="bar" style="width:27px"></span></td></tr>
+    <tr><td>13</td><td>regua_farm_reducaodepreco_a</td><td class="num">R$ 14.017,23</td><td class="num">37</td><td class="num">3,17% <span class="bar" style="width:63px"></span></td></tr>
+    <tr><td>14</td><td>regua_farmrioweb_abandonocarrinho1_b</td><td class="num">R$ 7.018,23</td><td class="num">37</td><td class="num">4,66% <span class="bar" style="width:93px"></span></td></tr>
+    <tr><td>15</td><td>regua_farm_reducaodepreco_r</td><td class="num">R$ 6.487,31</td><td class="num">25</td><td class="num">1,13% <span class="bar" style="width:23px"></span></td></tr>
+    <tr><td>16</td><td>regua_farmrioweb_reducaodepreco_f</td><td class="num">R$ 5.086,17</td><td class="num">37</td><td class="num">2,10% <span class="bar" style="width:42px"></span></td></tr>
+    <tr class="total-row"><td colspan="2">Total FARM</td><td class="num">R$ 2.408.415,63</td><td class="num">5.802</td><td class="num">2,35%</td><td>—</td></tr>
+
+    <!-- ANIMALE -->
+    <tr class="marca-header"><td colspan="6">ANIMALE</td></tr>
+    <tr><td>1</td><td>regua_anm_abandonocarrinho1</td><td class="num">R$ 572.114,42</td><td class="num">541</td><td class="num">3,37% <span class="bar" style="width:67px"></span></td><td class="kpi-cell" rowspan="8"><span class="kpi-label">Faturamento</span><span class="kpi-val">R$ 1.196.265,52</span><br><span class="kpi-label" style="margin-top:6px">Qtde Vendas</span><span class="kpi-val">1.095</span><br><span class="kpi-label" style="margin-top:6px">CVR Médio</span><span class="kpi-val">2,53%</span><br><span class="kpi-label" style="margin-top:6px">Réguas Ativas</span><span class="kpi-val">8</span><br><span class="kpi-label" style="margin-top:6px">Ticket Médio</span><span class="kpi-val">R$ 1.092,48</span></td></tr>
+    <tr><td>2</td><td>regua_anm_reducaodepreco</td><td class="num">R$ 265.962,74</td><td class="num">205</td><td class="num">2,23% <span class="bar" style="width:45px"></span></td></tr>
+    <tr><td>3</td><td>regua_anm_abandononavegacao</td><td class="num">R$ 249.927,98</td><td class="num">233</td><td class="num">1,79% <span class="bar" style="width:36px"></span></td></tr>
+    <tr><td>4</td><td>regua_anm_reducaosimilar</td><td class="num">R$ 54.480,15</td><td class="num">65</td><td class="num">1,73% <span class="bar" style="width:35px"></span></td></tr>
+    <tr><td>5</td><td>regua_anm_produtosemalta</td><td class="num">R$ 27.207,47</td><td class="num">28</td><td class="num">1,37% <span class="bar" style="width:27px"></span></td></tr>
+    <tr><td>6</td><td>regua_anm_reducaodepreco_r</td><td class="num">R$ 14.672,04</td><td class="num">15</td><td class="num">1,81% <span class="bar" style="width:36px"></span></td></tr>
+    <tr><td>7</td><td>regua_anm_abandonocarrinho1_b</td><td class="num">R$ 6.756,10</td><td class="num">6</td><td class="num">3,90% <span class="bar" style="width:78px"></span></td></tr>
+    <tr><td>8</td><td>regua_anm_abandonocarrinho1_a</td><td class="num">R$ 5.144,62</td><td class="num">7</td><td class="num">3,00% <span class="bar" style="width:60px"></span></td></tr>
+    <tr class="total-row"><td colspan="2">Total ANIMALE</td><td class="num">R$ 1.196.265,52</td><td class="num">1.095</td><td class="num">2,53%</td><td>—</td></tr>
+
+    <!-- MARIA FILÓ -->
+    <tr class="marca-header"><td colspan="6">MARIA FILÓ</td></tr>
+    <tr><td>1</td><td>regua_mf_reducaodepreco_c</td><td class="num">R$ 243.954,65</td><td class="num">310</td><td class="num">1,94% <span class="bar" style="width:39px"></span></td><td class="kpi-cell" rowspan="13"><span class="kpi-label">Faturamento</span><span class="kpi-val">R$ 787.076,76</span><br><span class="kpi-label" style="margin-top:6px">Qtde Vendas</span><span class="kpi-val">990</span><br><span class="kpi-label" style="margin-top:6px">CVR Médio</span><span class="kpi-val">2,10%</span><br><span class="kpi-label" style="margin-top:6px">Réguas Ativas</span><span class="kpi-val">13</span><br><span class="kpi-label" style="margin-top:6px">Ticket Médio</span><span class="kpi-val">R$ 794,93</span></td></tr>
+    <tr><td>2</td><td>regua_mf_reducaodepreco</td><td class="num">R$ 200.099,05</td><td class="num">279</td><td class="num">2,18% <span class="bar" style="width:44px"></span></td></tr>
+    <tr><td>3</td><td>regua_mf_abandonocarrinho1</td><td class="num">R$ 166.774,24</td><td class="num">202</td><td class="num">3,31% <span class="bar" style="width:66px"></span></td></tr>
+    <tr><td>4</td><td>regua_mf_abandononavegacao</td><td class="num">R$ 78.015,59</td><td class="num">74</td><td class="num">2,64% <span class="bar" style="width:53px"></span></td></tr>
+    <tr><td>5</td><td>regua_mf_reducaosimilar</td><td class="num">R$ 56.603,78</td><td class="num">68</td><td class="num">1,58% <span class="bar" style="width:32px"></span></td></tr>
+    <tr><td>6</td><td>regua_mf_reducaodepreco_c_r</td><td class="num">R$ 14.326,23</td><td class="num">18</td><td class="num">1,40% <span class="bar" style="width:28px"></span></td></tr>
+    <tr><td>7</td><td>regua_mf_reducaodepreco_r</td><td class="num">R$ 10.422,78</td><td class="num">17</td><td class="num">1,72% <span class="bar" style="width:34px"></span></td></tr>
+    <tr><td>8</td><td>regua_mf_reducaodepreco_a</td><td class="num">R$ 3.952,81</td><td class="num">5</td><td class="num">2,29% <span class="bar" style="width:46px"></span></td></tr>
+    <tr><td>9</td><td>regua_mf_produtosemalta</td><td class="num">R$ 3.697,00</td><td class="num">5</td><td class="num">0,70% <span class="bar" style="width:14px"></span></td></tr>
+    <tr><td>10</td><td>regua_mf_abandonocarrinho1_a</td><td class="num">R$ 2.937,84</td><td class="num">5</td><td class="num">2,24% <span class="bar" style="width:45px"></span></td></tr>
+    <tr><td>11</td><td>regua_mf_abandonocarrinho1_b</td><td class="num">R$ 2.412,33</td><td class="num">3</td><td class="num">1,64% <span class="bar" style="width:33px"></span></td></tr>
+    <tr><td>12</td><td>regua_mf_reducaodepreco_b</td><td class="num">R$ 2.217,74</td><td class="num">2</td><td class="num">1,52% <span class="bar" style="width:30px"></span></td></tr>
+    <tr><td>13</td><td>regua_mf_reducaodepreco_d</td><td class="num">R$ 1.662,72</td><td class="num">2</td><td class="num">1,92% <span class="bar" style="width:38px"></span></td></tr>
+    <tr class="total-row"><td colspan="2">Total MARIA FILÓ</td><td class="num">R$ 787.076,76</td><td class="num">990</td><td class="num">2,10%</td><td>—</td></tr>
+
+    <!-- OFF PREMIUM -->
+    <tr class="marca-header"><td colspan="6">OFF PREMIUM</td></tr>
+    <tr><td>1</td><td>regua_off_abandonocarrinho1</td><td class="num">R$ 130.161,14</td><td class="num">237</td><td class="num">2,61% <span class="bar" style="width:52px"></span></td><td class="kpi-cell" rowspan="4"><span class="kpi-label">Faturamento</span><span class="kpi-val">R$ 361.476,35</span><br><span class="kpi-label" style="margin-top:6px">Qtde Vendas</span><span class="kpi-val">685</span><br><span class="kpi-label" style="margin-top:6px">CVR Médio</span><span class="kpi-val">2,66%</span><br><span class="kpi-label" style="margin-top:6px">Réguas Ativas</span><span class="kpi-val">4</span><br><span class="kpi-label" style="margin-top:6px">Ticket Médio</span><span class="kpi-val">R$ 527,70</span></td></tr>
+    <tr><td>2</td><td>regua_off_reducaodepreco</td><td class="num">R$ 120.376,77</td><td class="num">239</td><td class="num">3,08% <span class="bar" style="width:62px"></span></td></tr>
+    <tr><td>3</td><td>regua_off_abandononavegacao1</td><td class="num">R$ 104.100,17</td><td class="num">193</td><td class="num">2,49% <span class="bar" style="width:50px"></span></td></tr>
+    <tr><td>4</td><td>regua_off_reducaodepreco_r</td><td class="num">R$ 6.838,27</td><td class="num">16</td><td class="num">2,97% <span class="bar" style="width:59px"></span></td></tr>
+    <tr class="total-row"><td colspan="2">Total OFF PREMIUM</td><td class="num">R$ 361.476,35</td><td class="num">685</td><td class="num">2,66%</td><td>—</td></tr>
+
+    <!-- CRIS BARROS -->
+    <tr class="marca-header"><td colspan="6">CRIS BARROS</td></tr>
+    <tr><td>1</td><td>regua_cb_abandonodenav</td><td class="num">R$ 154.971,79</td><td class="num">62</td><td class="num">2,24% <span class="bar" style="width:45px"></span></td><td class="kpi-cell" rowspan="3"><span class="kpi-label">Faturamento</span><span class="kpi-val">R$ 227.550,35</span><br><span class="kpi-label" style="margin-top:6px">Qtde Vendas</span><span class="kpi-val">101</span><br><span class="kpi-label" style="margin-top:6px">CVR Médio</span><span class="kpi-val">2,40%</span><br><span class="kpi-label" style="margin-top:6px">Réguas Ativas</span><span class="kpi-val">3</span><br><span class="kpi-label" style="margin-top:6px">Ticket Médio</span><span class="kpi-val">R$ 2.252,97</span></td></tr>
+    <tr><td>2</td><td>regua_cb_abandonocarrinho</td><td class="num">R$ 54.844,08</td><td class="num">31</td><td class="num">2,71% <span class="bar" style="width:54px"></span></td></tr>
+    <tr><td>3</td><td>regua_cb_abandonodenav_1</td><td class="num">R$ 17.734,48</td><td class="num">8</td><td class="num">3,20% <span class="bar" style="width:64px"></span></td></tr>
+    <tr class="total-row"><td colspan="2">Total CRIS BARROS</td><td class="num">R$ 227.550,35</td><td class="num">101</td><td class="num">2,40%</td><td>—</td></tr>
+
+    <!-- FÁBULA -->
+    <tr class="marca-header"><td colspan="6">FÁBULA</td></tr>
+    <tr><td>1</td><td>regua_fbl_abandonocarrinho1</td><td class="num">R$ 82.558,42</td><td class="num">176</td><td class="num">5,99% <span class="bar" style="width:120px"></span></td><td class="kpi-cell" rowspan="4"><span class="kpi-label">Faturamento</span><span class="kpi-val">R$ 170.278,52</span><br><span class="kpi-label" style="margin-top:6px">Qtde Vendas</span><span class="kpi-val">431</span><br><span class="kpi-label" style="margin-top:6px">CVR Médio</span><span class="kpi-val">4,25%</span><br><span class="kpi-label" style="margin-top:6px">Réguas Ativas</span><span class="kpi-val">4</span><br><span class="kpi-label" style="margin-top:6px">Ticket Médio</span><span class="kpi-val">R$ 395,09</span></td></tr>
+    <tr><td>2</td><td>regua_fbl_reducaodepreco</td><td class="num">R$ 45.398,23</td><td class="num">126</td><td class="num">3,32% <span class="bar" style="width:66px"></span></td></tr>
+    <tr><td>3</td><td>regua_fbl_abandononavegacao</td><td class="num">R$ 40.160,45</td><td class="num">121</td><td class="num">3,89% <span class="bar" style="width:78px"></span></td></tr>
+    <tr><td>4</td><td>regua_fbl_reducaodepreco_r</td><td class="num">R$ 2.161,42</td><td class="num">8</td><td class="num">2,35% <span class="bar" style="width:47px"></span></td></tr>
+    <tr class="total-row"><td colspan="2">Total FÁBULA</td><td class="num">R$ 170.278,52</td><td class="num">431</td><td class="num">4,25%</td><td>—</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
